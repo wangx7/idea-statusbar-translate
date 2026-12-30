@@ -1,6 +1,6 @@
 <idea-plugin>
     <id>com.wangx.statusbartranslate</id>
-    <name>StatusBar Translate (英汉词典)</name>
+    <name>StatusBar Translate</name>
     <version>1.1.0</version>
     <vendor url="https://github.com/wangx7/idea-statusbar-translate">wangx</vendor>
 
