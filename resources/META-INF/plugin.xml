@@ -1,0 +1,46 @@
+<idea-plugin>
+    <id>com.wangx.statusbartranslate</id>
+    <name>StatusBar Translate (英汉词典)</name>
+    <version>1.1.0</version>
+    <vendor url="https://github.com/wangx7/idea-statusbar-translate">wangx</vendor>
+
+    <description><![CDATA[
+        <p><b>Offline English-Chinese Dictionary in the Status Bar</b> — A JetBrains IDE port of the VS Code extension
+        <a href="https://github.com/program-in-chinese/vscode_english_chinese_dictionary">EnglishChineseDictionary (翻译-英汉词典)</a>,
+        adapted for JetBrains IDEs by <b>wangx</b> &amp; <b>Gemini Neon</b>.</p>
+
+        <p>本插件是将 VS Code 扩展「翻译(英汉词典)」移植适配到 JetBrains 系列 IDE 的离线状态栏翻译插件（由 <b>wangx</b> 与 <b>Gemini Neon</b> 完成 IDEA 适配）。</p>
+
+        <h3>Features / 功能特点</h3>
+        <ul>
+            <li><b>100% Offline (760K+ entries)</b>: Built-in ECDICT dictionary (768K+ entries) and 96K+ word-form exchange table. No network or API keys required.</li>
+            <li><b>Non-intrusive Status Bar UI</b>: Double-click or select any English word, <code>camelCase</code>, <code>PascalCase</code>, or <code>snake_case</code> identifier to view its Chinese translation directly in the bottom status bar. Automatically hides when nothing is selected.</li>
+            <li><b>Developer-friendly Translation</b>: Prioritizes computer science meanings (<code>[计]</code>), common programming naming conventions, phrase lookup, adjective+noun pairing, and lemmatization.</li>
+            <li><b>Full Details on Demand</b>: Hover over or click the status bar translation to view complete multi-line definitions and word forms.</li>
+        </ul>
+
+        <p>Dictionary data is sourced from <a href="https://github.com/skywind3000/ECDICT">ECDICT</a> (MIT License).
+        Translation logic and dictionary data are ported from <a href="https://github.com/program-in-chinese/vscode_english_chinese_dictionary">vscode_english_chinese_dictionary</a>.</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <b>1.1.0</b>
+        <ul>
+            <li>Initial JetBrains Marketplace release.</li>
+            <li>Ported 768K+ dictionary entries, 96K+ word-form exchanges, computer science meaning priority, and developer naming rules from VS Code EnglishChineseDictionary.</li>
+            <li>Supports IntelliJ IDEA and all JetBrains IDEs (2023.2+).</li>
+        </ul>
+    ]]></change-notes>
+
+    <idea-version since-build="232"/>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService serviceImplementation="com.wangx.statusbartranslate.DictionaryService"/>
+        <statusBarWidgetFactory
+                id="StatusBarTranslateWidget"
+                implementation="com.wangx.statusbartranslate.StatusBarTranslateWidgetFactory"
+                order="first"/>
+    </extensions>
+</idea-plugin>
